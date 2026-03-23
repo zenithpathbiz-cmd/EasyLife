@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the EasyLife platform (Patient, Staff, or Admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "name": { "type": "string", "description": "Full name of the user." },
+        "email": { "type": "string", "format": "email", "description": "Email address." },
+        "phone": { "type": "string", "description": "Mobile number for OTP login." },
+        "role": { "type": "string", "enum": ["patient", "staff", "admin"], "description": "User role." },
+        "language": { "type": "string", "enum": ["en", "hi", "bho"], "description": "Preferred language." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp." },
+        "isVerified": { "type": "boolean", "description": "Whether the staff member is verified." },
+        "walletBalance": { "type": "number", "description": "Current earnings for staff." },
+        "subscription": {
+          "type": "object",
+          "properties": {
+            "planId": { "type": "string", "enum": ["basic", "silver", "gold"] },
+            "status": { "type": "string", "enum": ["active", "expired", "none"] },
+            "expiresAt": { "type": "string", "format": "date-time" }
+          }
+        }
+      },
+      "required": ["uid", "name", "phone", "role"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A healthcare service booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string", "description": "UID of the patient." },
+        "staffId": { "type": "string", "description": "UID of the assigned staff member." },
+        "serviceType": { "type": "string", "enum": ["nurse", "doctor", "caregiver", "medicine"], "description": "Type of service." },
+        "status": { "type": "string", "enum": ["pending", "assigned", "completed", "cancelled"], "description": "Booking status." },
+        "scheduledAt": { "type": "string", "format": "date-time", "description": "Scheduled time for the service." },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "amount": { "type": "number", "description": "Total cost of the booking." },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid"], "description": "Payment status." },
+        "patientDetails": {
+          "type": "object",
+          "properties": {
+            "age": { "type": "number" },
+            "gender": { "type": "string", "enum": ["male", "female", "other"] },
+            "condition": { "type": "string" },
+            "medicalReportUrl": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string", "description": "Additional notes from patient or staff." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "serviceType", "status", "scheduledAt", "amount"]
+    },
+    "MedicalRecord": {
+      "title": "MedicalRecord",
+      "description": "A health record or prescription uploaded by a patient.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "title": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["report", "prescription"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "title", "fileUrl", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Service bookings."
+    },
+    "/medicalRecords/{recordId}": {
+      "schema": "MedicalRecord",
+      "description": "Patient health records."
+    }
+  }
+}

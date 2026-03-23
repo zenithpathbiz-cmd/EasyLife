@@ -1,0 +1,7 @@
+{
+  "name": "EasyLife",
+  "description": "A rural-focused home healthcare platform connecting patients, nurses, and doctors.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
